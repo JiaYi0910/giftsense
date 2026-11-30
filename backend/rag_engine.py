@@ -231,7 +231,7 @@ SYMPTOM_KNOWLEDGE_BASE = {
                 "price": 1280,
                 "reason": "依照頸椎人體工學曲度打造，睡眠中提供穩定支撐，預防親友落枕與晨起僵硬。",
                 "search_keyword": "護頸",
-                "official_url": "https://www.woodpecker.com.tw/products_search/all/1?PdSearch=%E8%AD%B7%E9%A0%B neck"
+                "official_url": "https://www.woodpecker.com.tw/products_search/all/1?PdSearch=%E8%AD%B7%E9%A0%B8"
             }
         ]
     },

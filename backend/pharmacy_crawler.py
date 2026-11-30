@@ -107,7 +107,7 @@ def get_pharmacy_search_url(pharmacy: str, keyword: str) -> str:
     elif "啄木鳥" in pharmacy:
         return f"https://www.woodpecker.com.tw/products_search/all/1?PdSearch={encoded_kw}"
     elif "丁丁" in pharmacy:
-        return f"https://www.norbelbaby.com.tw/nec/search?keyword={encoded_kw}"
+        return f"https://norbelbaby.cyberbiz.co/search?q={encoded_kw}"
     else:
         return f"https://shop.greattree.com.tw/searchlist?keyword={encoded_kw}"
 

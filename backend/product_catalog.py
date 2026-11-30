@@ -31,7 +31,9 @@ def _woodpecker(product_id: str) -> str:
 
 
 def _tintin(product_id: str) -> str:
-    return f"https://www.norbelbaby.com.tw/nec/product/{product_id}/view"
+    # 丁丁藥局網路商店已搬到 CYBERBIZ（舊的 norbelbaby.com.tw/nec 商品頁一律導回首頁）；
+    # 單品沿用原編號，箱購改用「編號x罐數」
+    return f"https://norbelbaby.cyberbiz.co/products/{product_id}"
 
 
 def _price(pharmacy: str, price: int, url: str, note: str = "", comparable: bool = True) -> dict:
@@ -83,7 +85,7 @@ DEFAULT_RECOMMENDATION_PRODUCTS = [
         exclude_conditions=["腎", "透析", "warfarin", "抗凝血"],
         match_reason="無糖、低 GI 的均衡營養配方，適合需要留意血糖、食慾較差或想補充營養的親友。腎臟病或需限制蛋白質、水分者請改用醫師或營養師建議的專用配方；含維生素 K，服用抗凝血劑者請先詢問醫師。",
         pharmacy_comparison=[
-            _price(TINTIN, 1368, _tintin("2022030059")),
+            _price(TINTIN, 1368, _tintin("4100728x24")),
             _price(GREATTREE, 1390, _greattree("2108300556"), "原價 $1,680"),
             _price(MEDFIRST, 1390, _medfirst("7497037"), "送 2 罐"),
             _price(WOODPECKER, 1390, _woodpecker("819")),
@@ -181,7 +183,7 @@ DEFAULT_RECOMMENDATION_PRODUCTS = [
         match_reason="低蛋白、低磷鉀的腎臟病專用配方，適合尚未洗腎的慢性腎臟病親友。已在洗腎者請改用洗腎專用配方；使用量請依腎臟科醫師或營養師指示。",
         pharmacy_comparison=[
             _price(MEDFIRST, 2790, _medfirst("7490055"), "送 2 罐"),
-            _price(TINTIN, 2880, _tintin("2022030035")),
+            _price(TINTIN, 2880, _tintin("4061511x24")),
             _price(GREATTREE, 5520, _greattree("2110280279"), "2 箱組，約 $2,760／箱", comparable=False),
         ],
     ),
@@ -196,7 +198,7 @@ DEFAULT_RECOMMENDATION_PRODUCTS = [
         match_reason="高蛋白、低磷鉀的洗腎專用配方，補充透析時流失的蛋白質。尚未洗腎者不適用；使用量請依腎臟科醫師或營養師指示。",
         pharmacy_comparison=[
             _price(MEDFIRST, 2790, _medfirst("7490054"), "送 2 罐"),
-            _price(TINTIN, 2880, _tintin("2022030033")),
+            _price(TINTIN, 2880, _tintin("4061510x24")),
             _price(GREATTREE, 5520, _greattree("2507170031"), "2 箱組，約 $2,760／箱", comparable=False),
         ],
     ),
@@ -213,7 +215,7 @@ DEFAULT_RECOMMENDATION_PRODUCTS = [
         exclude_conditions=["腎", "透析", "warfarin", "抗凝血"],
         match_reason="含 EPA 的高蛋白營養配方，適合癌症治療期間體重下降、食慾差的親友。請先和主治醫師或營養師確認是否適用與每日用量。",
         pharmacy_comparison=[
-            _price(TINTIN, 5424, _tintin("2022030001"), "送 2 罐"),
+            _price(TINTIN, 5424, _tintin("4060710x24"), "送 2 罐"),
             _price(MEDFIRST, 5475, _medfirst("7490044"), "送 2 罐"),
             _price(WOODPECKER, 5699, _woodpecker("3243"), "送 2 罐"),
             _price(GREATTREE, 10380, _greattree("2108300536"), "2 箱組，約 $5,190／箱", comparable=False),
