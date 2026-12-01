@@ -88,7 +88,8 @@ DEFAULT_RECOMMENDATION_PRODUCTS = [
             _price(TINTIN, 1368, _tintin("4100728x24")),
             _price(GREATTREE, 1390, _greattree("2108300556"), "原價 $1,680"),
             _price(MEDFIRST, 1390, _medfirst("7497037"), "送 2 罐"),
-            _price(WOODPECKER, 1390, _woodpecker("819")),
+            # 啄木鳥已下架 24 罐整箱（products_detail/819 為 404，2026/11/30 確認），改連 8 入禮盒
+            _price(WOODPECKER, 499, _woodpecker("823"), "8 入禮盒，約 $62／罐", comparable=False),
         ],
     ),
     _product(

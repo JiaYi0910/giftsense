@@ -143,7 +143,7 @@ VERIFIED_PHARMACY_CATALOG = [
         "price": 1480,
         "spec": "250ml x 24罐/箱",
         "category": "親友滋補",
-        "tags": ["低GI", "無糖", "高鈣", "糖尿病適用", "零撞藥替代"],
+        "tags": ["低GI", "無糖", "高鈣", "糖尿病適用"],
         "url": get_pharmacy_search_url("大樹藥局", "桂格完膳"),
         "image_url": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=300",
         "in_stock": 1
