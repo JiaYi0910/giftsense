@@ -48,6 +48,8 @@ from database import (
     set_user_avatar, AVATAR_MAX_LENGTH, check_in_user
 )
 from social_auth import verify_social_token, SocialAuthError
+from account_rules import (account_error, password_error, display_name_error, phone_error,
+                           birthday_error, normalize_phone, normalize_birthday, ACCOUNT_MAX)
 from line_messages import card as line_card, button as line_button
 from rag_engine import query_rag_engine, find_symptom_match, CLINICAL_LITERATURES
 import retrieval
@@ -433,7 +435,14 @@ def api_login(req: LoginRequest):
 
 @app.post("/api/auth/register")
 def api_register(req: RegisterRequest):
-    user = register_user(req.account, req.password, req.name, req.role or "user")
+    account = (req.account or "").strip()
+    name = (req.name or "").strip()
+    # 格式不對直接擋下（前端也會先檢查）；沒填名稱時後端用帳號當名稱，所以名稱上限放寬到帳號長度
+    error = (account_error(account) or password_error(req.password)
+             or (display_name_error(name, max_len=ACCOUNT_MAX) if name else ""))
+    if error:
+        return {"success": False, "message": error}
+    user = register_user(account, req.password, name or None, req.role or "user")
     if not user:
         return {"success": False, "message": "此帳號已存在，請直接登入！"}
     return _login_result(user, f"註冊成功！已發放新會員 {format_points(SIGNUP_BONUS_POINTS)} 點獎勵！")
@@ -1251,16 +1260,19 @@ def api_get_user_profile(account: Optional[str] = None, member: str = Depends(cu
 @app.put("/api/user/profile")
 def api_update_user_profile(req: dict, member: str = Depends(current_member)):
     _ensure_same_account(member, req.get("account"))
-    name = req.get("name")
-    phone = req.get("phone", "")
-    birthday = req.get("birthday", "")
-    bio = req.get("bio", "")
+    name = str(req.get("name") or "")
+    phone = str(req.get("phone") or "")
+    birthday = str(req.get("birthday") or "")
+    bio = str(req.get("bio") or "")
     avatar = req.get("avatar")  # 沒帶就維持原本的頭貼（上傳頭貼改用 /api/user/avatar）
 
-    if not name:
-        return {"success": False, "message": "帳號與顯示名稱不能為空"}
+    error = (display_name_error(name) or phone_error(phone) or birthday_error(birthday)
+             or ("個人簡介最多 80 字" if len(bio or "") > 80 else ""))
+    if error:
+        return {"success": False, "message": error}
 
-    success = update_user_profile_in_db(member, name, phone, birthday, bio, avatar)
+    success = update_user_profile_in_db(member, name.strip(), normalize_phone(phone),
+                                        normalize_birthday(birthday), bio, avatar)
     if success:
         return {"success": True, "message": "個人資料更新成功"}
     return {"success": False, "message": "更新失敗"}
